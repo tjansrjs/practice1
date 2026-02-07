@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>골프 자기소개 · Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #020617;
+            --bg-soft: #020617;
+            --bg-elevated: #020617;
+            --border-subtle: rgba(148, 163, 184, 0.45);
+            --text-main: #e5e7eb;
+            --text-muted: #9ca3af;
+            --accent: #22c55e;
+            --accent-soft: rgba(34, 197, 94, 0.12);
+        }
+
+        body.light {
+            --bg: #f9fafb;
+            --bg-soft: #ffffff;
+            --bg-elevated: #ffffff;
+            --border-subtle: rgba(148, 163, 184, 0.35);
+            --text-main: #0f172a;
+            --text-muted: #6b7280;
+            --accent: #16a34a;
+            --accent-soft: rgba(22, 163, 74, 0.09);
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                sans-serif;
+            line-height: 1.7;
+            background: radial-gradient(circle at top, #0b1120 0, var(--bg) 55%);
+            color: var(--text-main);
+            min-height: 100vh;
+        }
+
+        .page {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 3.5rem;
+            display: flex;
+            gap: 3.5rem;
+        }
+
+        /* 왼쪽 사이드바 (Brittany 스타일 참고) */
+        .sidebar {
+            width: 280px;
+            position: sticky;
+            top: 2.5rem;
+            align-self: flex-start;
+            padding-right: 1.5rem;
+            border-right: 1px solid var(--border-subtle);
+        }
+
+        .sidebar-inner {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+
+        .sidebar-name {
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+        }
+
+        .sidebar-name span {
+            background: linear-gradient(120deg, #4ade80, #22c55e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .sidebar-role {
+            font-size: 0.95rem;
+            color: var(--accent);
+            font-family: "SF Mono", ui-monospace, Menlo, Monaco, Consolas,
+                "Liberation Mono", "Courier New", monospace;
+        }
+
+        .sidebar-photo {
+            display: block;
+            width: 100%;
+            max-width: 240px;
+            height: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border-subtle);
+            margin-top: 0.5rem;
+            object-fit: cover;
+        }
+
+        .sidebar-summary {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .side-nav {
+            margin-top: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .side-nav a {
+            font-size: 0.85rem;
+            text-decoration: none;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.2rem 0;
+            transition: color 0.15s ease, transform 0.15s ease;
+        }
+
+        .side-nav a::before {
+            content: "";
+            width: 16px;
+            height: 1px;
+            background: var(--border-subtle);
+            transition: background 0.15s ease, width 0.15s ease;
+        }
+
+        .side-nav a:hover {
+            color: var(--accent);
+            transform: translateX(2px);
+        }
+
+        .side-nav a:hover::before {
+            background: var(--accent);
+            width: 24px;
+        }
+
+        .sidebar-footer {
+            margin-top: 0.4rem;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        /* 오른쪽 메인 콘텐츠 영역 */
+        .content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 3.5rem;
+        }
+
+        section {
+            border-radius: 16px;
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            background: radial-gradient(circle at top left, #020617 0, #020617 55%);
+            padding: 1.8rem 1.7rem 2rem;
+        }
+
+        body.light section {
+            background: var(--bg-soft);
+        }
+
+        .section-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: var(--accent);
+            font-family: "SF Mono", ui-monospace, Menlo, Monaco, Consolas,
+                "Liberation Mono", "Courier New", monospace;
+            margin-bottom: 0.25rem;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-title span {
+            color: var(--accent);
+        }
+
+        p {
+            font-size: 0.95rem;
+            margin-bottom: 0.7rem;
+            color: var(--text-main);
+        }
+
+        p.muted {
+            color: var(--text-muted);
+        }
+
+        .highlight {
+            background: var(--accent-soft);
+            border-radius: 4px;
+            padding: 0 0.2rem;
+        }
+
+        /* 인트로 섹션 */
+        .intro-heading {
+            font-size: 1.6rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .intro-heading span {
+            color: var(--accent);
+        }
+
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 0.8rem;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            padding: 0.15rem 0.6rem;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.5);
+            color: var(--text-muted);
+        }
+
+        /* 두 칼럼 그리드 (성격) */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.3rem;
+            margin-top: 0.5rem;
+        }
+
+        .card {
+            border-radius: 12px;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            padding: 1rem 1rem 1rem;
+            background: rgba(15, 23, 42, 0.7);
+        }
+
+        body.light .card {
+            background: #f9fafb;
+        }
+
+        .card h3 {
+            font-size: 0.98rem;
+            margin-bottom: 0.55rem;
+        }
+
+        .bullet {
+            list-style: none;
+            font-size: 0.9rem;
+        }
+
+        .bullet li {
+            position: relative;
+            padding-left: 1rem;
+            margin-bottom: 0.4rem;
+            color: var(--text-main);
+        }
+
+        .bullet li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        .small-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin: 0.7rem 0 0.4rem;
+            color: var(--text-main);
+        }
+
+        /* 인용(생활신조) */
+        .quote-box {
+            margin-top: 0.4rem;
+            padding: 1rem 1.1rem;
+            border-radius: 12px;
+            background: radial-gradient(circle at top left, #0b1120 0, #020617 60%);
+            border: 1px solid rgba(148, 163, 184, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.light .quote-box {
+            background: #eff6ff;
+        }
+
+        .quote-box::before {
+            content: "“";
+            position: absolute;
+            font-size: 3.5rem;
+            color: rgba(148, 163, 184, 0.25);
+            top: -0.6rem;
+            left: 0.4rem;
+        }
+
+        .quote-text {
+            font-size: 1.02rem;
+            font-weight: 600;
+            margin-left: 1.1rem;
+        }
+
+        .quote-desc {
+            font-size: 0.9rem;
+            margin-top: 0.4rem;
+            margin-left: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        /* 타임라인 (경험) */
+        .timeline {
+            margin-top: 0.6rem;
+            border-left: 1px solid rgba(148, 163, 184, 0.4);
+            padding-left: 1rem;
+        }
+
+        .timeline-item {
+            margin-bottom: 0.7rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -1rem;
+            top: 0.35rem;
+            width: 9px;
+            height: 9px;
+            border-radius: 999px;
+            background: var(--accent);
+        }
+
+        .timeline-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 0.2rem;
+        }
+
+        .timeline-text {
+            font-size: 0.9rem;
+        }
+
+        /* 하단 액션 버튼 */
+        .section-actions {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.5rem;
+        }
+
+        .pill-btn {
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.6);
+            background: transparent;
+            color: var(--text-main);
+            padding: 0.3rem 0.8rem;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            cursor: pointer;
+            transition: background 0.15s ease, transform 0.1s ease,
+                border-color 0.15s ease;
+        }
+
+        .pill-btn:hover {
+            background: rgba(15, 23, 42, 0.8);
+            transform: translateY(-1px);
+            border-color: var(--accent);
+        }
+
+        body.light .pill-btn:hover {
+            background: #e5e7eb;
+        }
+
+        /* 테마 토글 버튼 */
+        #themeToggle {
+            position: fixed;
+            right: 1.4rem;
+            bottom: 1.4rem;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.6);
+            background: rgba(15, 23, 42, 0.92);
+            color: #f9fafb;
+            padding: 0.4rem 0.9rem;
+            font-size: 0.78rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            cursor: pointer;
+            z-index: 20;
+        }
+
+        body.light #themeToggle {
+            background: #ffffff;
+            color: #0f172a;
+        }
+
+        /* 반응형 */
+        @media (max-width: 900px) {
+            .page {
+                flex-direction: column;
+                padding-top: 1.8rem;
+            }
+
+            .sidebar {
+                width: 100%;
+                position: static;
+                border-right: none;
+                border-bottom: 1px solid var(--border-subtle);
+                padding-right: 0;
+                padding-bottom: 1.5rem;
+            }
+
+            .content {
+                gap: 2.3rem;
+            }
+
+            section {
+                padding: 1.4rem 1.3rem 1.6rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .sidebar-name {
+                font-size: 1.6rem;
+            }
+
+            #themeToggle {
+                right: 1rem;
+                bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <!-- 왼쪽 사이드바 -->
+        <aside class="sidebar">
+            <div class="sidebar-inner">
+                <div>
+                    <h1 class="sidebar-name">
+                        골프<span>를 통해 성장</span>하는 사람
+                    </h1>
+                    <p class="sidebar-role">
+                        골프 초보 · 꾸준한 연습러
+                    </p>
+                    <img src="golf.png" alt="골프" class="sidebar-photo" />
+                </div>
+
+                <p class="sidebar-summary">
+                    단순한 취미로 시작한 골프에서
+                    <span class="highlight">스윙 하나에도 담긴 원리와 집중력</span>에 매력을 느끼며,
+                    기본기와 꾸준함을 바탕으로 성장해 가는 골프 초보자입니다.
+                </p>
+
+                <nav class="side-nav">
+                    <a href="#intro">소개 · INTRO</a>
+                    <a href="#motive">지원 동기 · MOTIVATION</a>
+                    <a href="#personality">성격 · PERSONALITY</a>
+                    <a href="#life-rule">생활신조 · LIFE RULE</a>
+                    <a href="#experience">경험 · EXPERIENCE</a>
+                    <a href="#goal">목표 · GOAL</a>
+                </nav>
+
+                <div class="sidebar-footer">
+                    작은 반복이 만드는 변화를 믿으며, 오늘도 한 번 더 스윙합니다.
+                </div>
+            </div>
+        </aside>
+
+        <!-- 오른쪽 콘텐츠 -->
+        <main class="content">
+            <!-- 인트로 -->
+            <section id="intro">
+                <div class="section-label">INTRO</div>
+                <h2 class="intro-heading">
+                    이제 막 시작했지만,
+                    <span>꾸준함으로 성장하는 골프 초보자</span>입니다.
+                </h2>
+                <p>
+                    안녕하세요. 골프를 이제 막 시작했지만
+                    <span class="highlight">꾸준한 노력으로 실력을 키워가고 싶은 골프 초보자</span>
+                    입니다. 처음에는 단순한 취미로 시작했지만, 스윙 하나에도 많은 원리와
+                    집중력이 필요하다는 점에 매력을 느끼며 점점 더 깊이 배우고 싶은
+                    목표가 생겼습니다.
+                </p>
+                <p class="muted">
+                    아직은 미숙한 부분이 많지만, 기본기를 탄탄히 다지고 올바른 연습 습관을 통해
+                    안정적인 플레이를 하는 골퍼로 성장하고 싶습니다. 골프를 통해 자기관리 능력과
+                    인내심을 기르며, 장기적으로는 스스로 만족할 수 있는 플레이를 하는 것이
+                    저의 목표입니다.
+                </p>
+
+                <div class="tag-row">
+                    <span class="tag">골프 초보자</span>
+                    <span class="tag">기본기 중시</span>
+                    <span class="tag">꾸준한 연습</span>
+                    <span class="tag">자기관리 · 인내심</span>
+                </div>
+            </section>
+
+            <!-- 지원 동기 및 포부 -->
+            <section id="motive">
+                <div class="section-label">MOTIVATION</div>
+                <h2 class="section-title">
+                    골프를 통해 배우고 싶은 것들<span>.</span>
+                </h2>
+                <p>
+                    단순한 취미였던 골프는 이제
+                    <span class="highlight">집중력과 원리를 탐구하는 배움의 장</span>이 되었습니다.
+                    스윙 하나를 만들기 위해 필요한 준비 동작과 흐름을 이해하며,
+                    몸과 마음이 함께 움직이는 과정을 즐기고 있습니다.
+                </p>
+                <p>
+                    저는 기본기를 중시합니다. 눈에 띄는 변화보다는
+                    <span class="highlight">하루하루 쌓이는 작은 차이</span>를 중요하게 생각합니다.
+                    단단한 기본기를 바탕으로 안정적인 스윙과 플레이를 완성하는 것이
+                    현재의 가장 큰 목표입니다.
+                </p>
+                <p class="muted">
+                    장기적으로는 스스로 만족할 수 있는 플레이를 만들어 가고,
+                    함께 라운드를 도는 사람들에게도 편안한 동반자가 되는 골퍼가 되고자 합니다.
+                </p>
+            </section>
+
+            <!-- 성격의 장단점 -->
+            <section id="personality">
+                <div class="section-label">PERSONALITY</div>
+                <h2 class="section-title">
+                    저를 만드는 성격의 장점과 과제<span>.</span>
+                </h2>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <h3>장점</h3>
+                        <ul class="bullet">
+                            <li>
+                                <strong>꾸준함</strong> – 짧은 시간이라도 매일 연습하려 노력하며,
+                                작은 변화도 기록하면서 발전 과정을 즐깁니다.
+                            </li>
+                            <li>
+                                <strong>배움에 대한 열린 태도</strong> – 레슨, 영상,
+                                다른 골퍼들의 조언을 적극적으로 받아들이며
+                                새로운 방법을 시도합니다.
+                            </li>
+                            <li>
+                                <strong>긍정적인 마인드</strong> – 실수가 많아도 좌절하기보다
+                                다음 샷을 더 잘하기 위해 집중합니다.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3>단점 & 보완 중인 부분</h3>
+                        <ul class="bullet">
+                            <li>
+                                <strong>조급함</strong> – 빨리 잘하고 싶은 마음에
+                                스윙을 급하게 바꾸려 할 때가 있습니다.
+                            </li>
+                            <li>
+                                이를 개선하기 위해
+                                <span class="highlight">기본기를 반복 연습</span>하며
+                                한 가지씩 천천히 교정하려 노력하고 있습니다.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 생활신조 -->
+            <section id="life-rule">
+                <div class="section-label">LIFE RULE</div>
+                <h2 class="section-title">
+                    제가 골프와 삶을 대하는 한 문장<span>.</span>
+                </h2>
+
+                <p class="small-title">저를 움직이게 하는 문장</p>
+                <div class="quote-box">
+                    <div class="quote-text">
+                        작은 반복이 큰 변화를 만든다.
+                    </div>
+                    <div class="quote-desc">
+                        골프는 하루아침에 완성되지 않는 운동이라고 생각합니다.
+                        매번의 연습과 라운드에서 배운 점을 쌓아가며,
+                        어제보다 조금 더 나아지는 것을 목표로 합니다.
+                    </div>
+                </div>
+            </section>
+
+            <!-- 골프 경험 및 특이사항 -->
+            <section id="experience">
+                <div class="section-label">EXPERIENCE</div>
+                <h2 class="section-title">
+                    연습장에서 코스까지, 제가 쌓아가는 경험들<span>.</span>
+                </h2>
+
+                <p>
+                    골프를 시작한 지는 오래되지 않았지만, 연습장에서 꾸준히 스윙을 연습하며
+                    기본 자세를 익히고 있습니다. 특히 아이언 샷의 정확도를 높이기 위해
+                    <span class="highlight">하체 리드와 균형 잡힌 피니시</span>에 집중하고 있습니다.
+                </p>
+                <p class="muted">
+                    잘 맞지 않는 날에도 그 이유를 스스로 분석하려 노력하며,
+                    다양한 골프 콘텐츠를 통해 스윙 원리와 코스 매너를 배우고 있습니다.
+                    라운드 경험을 통해 실제 상황에서의 감각을 차근차근 쌓아가고 있습니다.
+                </p>
+
+                <p class="small-title">최근 연습·학습 흐름</p>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-label">STEP 1 · 기본기 익히기</div>
+                        <div class="timeline-text">
+                            어드레스, 그립, 셋업 등 기본 자세를 반복 점검하며
+                            촬영과 기록을 통해 자신의 스윙을 객관적으로 살펴보고 있습니다.
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-label">STEP 2 · 스윙 원리 이해</div>
+                        <div class="timeline-text">
+                            레슨 영상과 골프 관련 콘텐츠를 보며 스윙의 구조와 원리를 이해하고,
+                            레슨에서 들은 내용을 직접 연습에 적용해 보고 있습니다.
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-label">STEP 3 · 실전 감각 쌓기</div>
+                        <div class="timeline-text">
+                            라운드 경험을 늘리며 라이, 바람, 코스 상황에 따라
+                            샷 선택과 루틴을 조정하는 연습을 하고 있습니다.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 앞으로의 목표 -->
+            <section id="goal">
+                <div class="section-label">GOAL</div>
+                <h2 class="section-title">
+                    앞으로의 골프 여정에서 그리고 싶은 그림<span>.</span>
+                </h2>
+
+                <p>
+                    단기적으로는
+                    <span class="highlight">안정적인 컨택과 일정한 거리감</span>을 만드는 것을
+                    목표로 하고 있습니다. 스코어에 집착하기보다는
+                    정확한 기본 동작을 익히는 데 집중하며,
+                    매 샷의 의도와 결과를 점검하고자 합니다.
+                </p>
+                <p>
+                    중장기적으로는
+                    <span class="highlight">체계적인 연습 계획</span>을 세워 평균 타수를
+                    꾸준히 줄이고, 다양한 코스에서도 흔들리지 않는 멘탈을 갖춘
+                    골퍼로 성장하고 싶습니다.
+                </p>
+                <p class="muted">
+                    궁극적으로는 골프를 통해 건강한 취미 생활을 이어가며,
+                    함께 라운드를 즐길 수 있는 좋은 동반자가 되는 것이 저의 목표입니다.
+                </p>
+
+                <div class="section-actions">
+                    <button class="pill-btn" data-scroll="#intro">
+                        ↑ 맨 위로 이동
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 테마 토글 버튼 -->
+    <button id="themeToggle" aria-label="테마 변경">
+        🌙 DARK
+    </button>
+
+    <script>
+        // 사이드 내비 및 버튼 부드러운 스크롤
+        document.querySelectorAll('a[href^="#"], [data-scroll]').forEach((el) => {
+            el.addEventListener("click", (e) => {
+                const href = el.getAttribute("href") || el.getAttribute("data-scroll");
+                if (!href || !href.startsWith("#")) return;
+                const target = document.querySelector(href);
+                if (!target) return;
+                e.preventDefault();
+                target.scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+        });
+
+        // 테마 토글
+        const themeToggle = document.getElementById("themeToggle");
+        const body = document.body;
+
+        function updateThemeLabel() {
+            const isLight = body.classList.contains("light");
+            themeToggle.textContent = isLight ? "☀️ LIGHT" : "🌙 DARK";
+        }
+
+        const savedTheme = localStorage.getItem("intro-theme");
+        if (savedTheme === "light") {
+            body.classList.add("light");
+        }
+        updateThemeLabel();
+
+        themeToggle.addEventListener("click", () => {
+            body.classList.toggle("light");
+            const isLight = body.classList.contains("light");
+            localStorage.setItem("intro-theme", isLight ? "light" : "dark");
+            updateThemeLabel();
+        });
+    </script>
+</body>
+</html>
+
